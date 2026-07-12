@@ -184,6 +184,8 @@
             box-shadow: 0 10px 25px rgba(255, 105, 180, 0.4);
         }
 
+
+
         .sparkles {
             position: absolute;
             width: 100%;
@@ -269,25 +271,26 @@
 </head>
 <body>
     <!-- Background Music - Place audio.mp3 in the same folder as this HTML file -->
+    <!-- NOTE: autoplay removed — iOS Safari blocks it. Music starts on first user tap instead. -->
     <audio id="bgMusic" loop preload="auto">
         <source src="audio.mp3" type="audio/mpeg">
     </audio>
 
     <div class="heart-bg" id="heartBg"></div>
-
+    
     <div class="card-container">
         <div class="card">
             <div class="corner-decoration top-left">🌹</div>
             <div class="corner-decoration top-right">🌹</div>
             <div class="corner-decoration bottom-left">🌹</div>
             <div class="corner-decoration bottom-right">🌹</div>
-
+            
             <div class="sparkles" id="sparkles"></div>
-
+            
             <div class="header">
                 <div class="big-heart">💐</div>
             </div>
-
+            
             <div class="message">
                 <div class="main-text">Will You Be My Valentine?</div>
                 <div class="sub-text">
@@ -296,39 +299,25 @@
                     Click " Yes " four times if you want to..
                 </div>
             </div>
-
+            
             <div class="rose-border">🌹 💕 🌹</div>
-
+            
             <div class="button-container">
                 <button class="btn btn-yes" onclick="sayYes()">Yes! 💕</button>
             </div>
-
+            
             <div class="response" id="response"></div>
         </div>
     </div>
 
     <div class="celebration" id="celebration"></div>
 
-    <!-- EmailJS library: sends email silently in the background, no mail app needed -->
-    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
     <script>
-        // ── EmailJS setup ────────────────────────────────────────────────
-        // 1. Create a free account at https://www.emailjs.com
-        // 2. Add an Email Service (connect your Gmail) -> copy its Service ID
-        // 3. Create an Email Template -> copy its Template ID
-        //    In the template body, use a variable like: {{message}}
-        // 4. Go to Account -> API Keys -> copy your Public Key
-        // 5. Replace the three placeholders below with your real values.
-        emailjs.init("YOUR_PUBLIC_KEY");
-
-        const EMAILJS_SERVICE_ID = "YOUR_SERVICE_ID";
-        const EMAILJS_TEMPLATE_ID = "YOUR_TEMPLATE_ID";
-
         // Create floating hearts
         function createFloatingHearts() {
             const heartBg = document.getElementById('heartBg');
             const hearts = ['💕', '💖', '💗', '💝', '💓'];
-
+            
             for (let i = 0; i < 15; i++) {
                 const heart = document.createElement('div');
                 heart.className = 'floating-heart';
@@ -351,7 +340,7 @@
                 { top: '50%', left: '5%' },
                 { top: '50%', right: '5%' }
             ];
-
+            
             positions.forEach((pos, index) => {
                 const sparkle = document.createElement('div');
                 sparkle.className = 'sparkle';
@@ -362,67 +351,112 @@
             });
         }
 
-        // Confetti burst helper
-        function burstConfetti() {
-            const celebration = document.getElementById('celebration');
-            celebration.style.display = 'block';
-            for (let i = 0; i < 50; i++) {
-                setTimeout(() => {
-                    const confetti = document.createElement('div');
-                    confetti.className = 'confetti';
-                    confetti.style.left = Math.random() * 100 + '%';
-                    confetti.style.background = ['#ff6b9d', '#c33764', '#ffd6ea', '#ffb3d9'][Math.floor(Math.random() * 4)];
-                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
-                    celebration.appendChild(confetti);
-
-                    setTimeout(() => confetti.remove(), 3000);
-                }, i * 30);
-            }
-        }
-
         // Click counter
         let clickCount = 0;
 
         // Yes button action
         function sayYes() {
-            startMusic(); // starts music on first tap (iOS-safe)
+            startMusic(); // ← starts music on first tap (iOS-safe)
             clickCount++;
             const response = document.getElementById('response');
-
+            const celebration = document.getElementById('celebration');
+            celebration.style.display = 'block';
+            
             if (clickCount === 1) {
                 response.textContent = " Click again! 💕";
-                burstConfetti();
+                
+                // Create celebration on 1st click
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.className = 'confetti';
+                        confetti.style.left = Math.random() * 100 + '%';
+                        confetti.style.background = ['#ff6b9d', '#c33764', '#ffd6ea', '#ffb3d9'][Math.floor(Math.random() * 4)];
+                        confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                        celebration.appendChild(confetti);
+                        
+                        setTimeout(() => confetti.remove(), 3000);
+                    }, i * 30);
+                }
             } else if (clickCount === 2) {
                 response.textContent = "Are you sure?🥰";
-                burstConfetti();
+                
+                // Create celebration on 2nd click
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.className = 'confetti';
+                        confetti.style.left = Math.random() * 100 + '%';
+                        confetti.style.background = ['#ff6b9d', '#c33764', '#ffd6ea', '#ffb3d9'][Math.floor(Math.random() * 4)];
+                        confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                        celebration.appendChild(confetti);
+                        
+                        setTimeout(() => confetti.remove(), 3000);
+                    }, i * 30);
+                }
             } else if (clickCount === 3) {
                 response.textContent = "One more click!💖✨";
-                burstConfetti();
+                
+                // Create celebration on 3rd click
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.className = 'confetti';
+                        confetti.style.left = Math.random() * 100 + '%';
+                        confetti.style.background = ['#ff6b9d', '#c33764', '#ffd6ea', '#ffb3d9'][Math.floor(Math.random() * 4)];
+                        confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                        celebration.appendChild(confetti);
+                        
+                        setTimeout(() => confetti.remove(), 3000);
+                    }, i * 30);
+                }
             } else if (clickCount >= 4) {
                 response.textContent = "Yay! You just made me the happiest! 💕🎉";
-                sendEmailAuto(); // sends silently, no tap needed
-                burstConfetti();
+                
+                // Send email notification only after 4th click
+                sendEmail();
+                
+                // Create more celebration
+                for (let i = 0; i < 50; i++) {
+                    setTimeout(() => {
+                        const confetti = document.createElement('div');
+                        confetti.className = 'confetti';
+                        confetti.style.left = Math.random() * 100 + '%';
+                        confetti.style.background = ['#ff6b9d', '#c33764', '#ffd6ea', '#ffb3d9'][Math.floor(Math.random() * 4)];
+                        confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                        celebration.appendChild(confetti);
+                        
+                        setTimeout(() => confetti.remove(), 3000);
+                    }, i * 30);
+                }
             }
         }
 
-        // Send email automatically in the background via EmailJS
-        function sendEmailAuto() {
-            emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
-                message: "She said YES! 💕 Time: " + new Date().toLocaleString()
-            }).then(() => {
-                console.log("Email sent automatically!");
-            }).catch((err) => {
-                console.log("Email failed:", err);
-            });
+        // Send email notification
+        function sendEmail() {
+            const subject = encodeURIComponent('💕 Valentine Response - She Said YES!');
+            const body = encodeURIComponent('Congratulations! She wants to be your Valentine! 💖🎉\n\nShe clicked YES on your Valentine card!\n\nTime: ' + new Date().toLocaleString());
+            const mailtoLink = `mailto:rianbist3@gmail.com?subject=${subject}&body=${body}`;
+
+            // Use a hidden anchor + click() instead of window.location.href —
+            // this is far more reliable at triggering the mail app on mobile browsers.
+            const link = document.createElement('a');
+            link.href = mailtoLink;
+            link.style.display = 'none';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
         }
 
         // Initialize
         createFloatingHearts();
         createSparkles();
 
-        // ── iOS-compatible audio ──────────────────────────────────────────
-        // iOS Safari BLOCKS autoplay completely — the only way around it is
-        // to call audio.play() inside a real user gesture (the button tap).
+        // ── iOS-compatible audio ──────────────────────────────────────────────
+        // iOS Safari BLOCKS autoplay completely — no workaround exists.
+        // The ONLY solution is to call audio.play() synchronously inside a real
+        // user gesture. We hook it into sayYes() so music starts the moment
+        // she taps "Yes! 💕" — feels instant and natural, no banner needed.
         let musicStarted = false;
 
         function startMusic() {
